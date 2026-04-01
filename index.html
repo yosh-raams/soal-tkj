@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan - Yoshua</title>
+<link rel="icon" href="yadika.png">
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1c2b4ecc, #1e3a8a);
+    margin: 0;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    box-shadow: 5px 10px 15px rgb(0, 0, 0);
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+.option {
+    display: block;
+    background: #334155;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #475569;
+}
+
+.correct {
+    background: #16a34a !important;
+}
+
+.wrong {
+    background: #dc2626 !important;
+}
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.result {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Latihan Soal TKJ 🚀</h1>
+    <div id="quiz"></div>
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+const questions = [
+{q:"Apa fungsi utama router?", a:["Menghubungkan jaringan","Menyimpan data","Mengolah grafis","Mencetak dokumen"], correct:0},
+{q:"Apa kepanjangan LAN?", a:["Local Area Network","Large Area Network","Long Area Node","Light Access Network"], correct:0},
+{q:"Perangkat untuk menghubungkan banyak komputer dalam satu jaringan disebut?", a:["Router","Switch","Printer","Monitor"], correct:1},
+{q:"Apa fungsi IP Address?", a:["Identitas perangkat","Mempercepat internet","Menyimpan file","Menghapus virus"], correct:0},
+{q:"Media transmisi kabel jaringan disebut?", a:["UTP","CPU","RAM","GPU"], correct:0},
+{q:"Port default HTTP adalah?", a:["21","80","443","25"], correct:1},
+{q:"Sistem operasi jaringan contohnya?", a:["Windows Server","Photoshop","CorelDraw","Chrome"], correct:0},
+{q:"Perangkat untuk memperluas jaringan WiFi?", a:["Repeater","Mouse","Keyboard","Speaker"], correct:0},
+{q:"Topologi jaringan berbentuk bintang disebut?", a:["Ring","Star","Bus","Mesh"], correct:1},
+{q:"Perintah untuk cek koneksi jaringan?", a:["Ping","Copy","Delete","Edit"], correct:0},
+{q:"Fungsi DNS adalah?", a:["Mengubah domain ke IP","Mempercepat RAM","Menghapus file","Mengatur printer"], correct:0},
+{q:"Apa kepanjangan WAN?", a:["Wide Area Network","Wireless Area Network","Web Access Node","World Area Net"], correct:0},
+{q:"Perangkat penyimpanan data?", a:["Harddisk","Monitor","Keyboard","Mouse"], correct:0},
+{q:"Apa itu firewall?", a:["Keamanan jaringan","Game","Aplikasi desain","Browser"], correct:0},
+{q:"Protokol untuk transfer file?", a:["FTP","HTTP","SMTP","DNS"], correct:0},
+{q:"Fungsi switch?", a:["Membagi jaringan","Menyimpan data","Memproses gambar","Mencetak"], correct:0},
+{q:"Alamat IP versi 4 terdiri dari?", a:["32 bit","16 bit","64 bit","128 bit"], correct:0},
+{q:"Kabel jaringan dengan 8 pin disebut?", a:["RJ45","USB","HDMI","VGA"], correct:0},
+{q:"Apa itu bandwidth?", a:["Kapasitas transfer data","Ukuran layar","Jenis kabel","Nama software"], correct:0},
+{q:"Perintah untuk melihat IP di Windows?", a:["ipconfig","dir","cls","ping"], correct:0}
+];
+
+const quiz = document.getElementById("quiz");
+let score = 0;
+let answered = 0;
+
+// 🔥 Fungsi untuk shuffle array
+function shuffle(array) {
+    return array.sort(() => Math.random() - 0.5);
+}
+
+questions.forEach((item, index) => {
+    let card = document.createElement("div");
+    card.className = "card";
+
+    let question = document.createElement("p");
+    question.innerHTML = `<b>${index+1}. ${item.q}</b>`;
+    card.appendChild(question);
+
+    // 🔥 Gabungkan opsi + tandai mana yg benar
+    let options = item.a.map((text, i) => ({
+        text: text,
+        isCorrect: i === item.correct
+    }));
+
+    // 🔥 Acak posisi jawaban
+    options = shuffle(options);
+
+    options.forEach((opt) => {
+        let option = document.createElement("div");
+        option.className = "option";
+        option.innerText = opt.text;
+
+        option.onclick = () => {
+            if (card.classList.contains("disabled")) return;
+
+            card.classList.add("disabled");
+            answered++;
+
+            if (opt.isCorrect) {
+                option.classList.add("correct");
+                score++;
+            } else {
+                option.classList.add("wrong");
+
+                [...card.querySelectorAll(".option")].forEach(el => {
+                    if (el.innerText === options.find(o => o.isCorrect).text) {
+                        el.classList.add("correct");
+                    }
+                });
+            }
+
+            if (answered === questions.length) {
+                document.getElementById("result").innerHTML =
+                    `🎯 Skor kamu: ${score} / ${questions.length}`;
+            }
+        };
+
+        card.appendChild(option);
+    });
+
+    quiz.appendChild(card);
+});
+</script>
+
+</body>
+</html>
